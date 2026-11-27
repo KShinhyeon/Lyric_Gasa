@@ -1,0 +1,9 @@
+{
+  "name": "승인 관리",
+  "short_name": "승인관리",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0c0f1d",
+  "theme_color": "#0c0f1d",
+  "icons": [{ "src": "icon-180.png", "sizes": "180x180", "type": "image/png" }]
+}

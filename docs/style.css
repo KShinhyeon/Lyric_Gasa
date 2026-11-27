@@ -1,0 +1,41 @@
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0 auto; max-width: 560px; background: #0c0f1d; color: #f3f5fc;
+  font: 16px/1.5 -apple-system, "Apple SD Gothic Neo", "맑은 고딕", sans-serif;
+  padding: env(safe-area-inset-top) calc(14px + env(safe-area-inset-right))
+           calc(32px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));
+}
+header { display: flex; align-items: center; justify-content: space-between; padding: 14px 0;
+  border-bottom: 2px solid; border-image: linear-gradient(90deg, #22c3e6, #a43cf0) 1; margin-bottom: 14px; }
+h1 { font-size: 20px; margin: 0; }
+h2 { font-size: 16px; margin: 0 0 10px; }
+label { display: block; font-size: 13px; color: #a3abc7; margin: 12px 0 4px; }
+input { width: 100%; font: inherit; color: #f3f5fc; background: #101a30; border: 1px solid #2e3552;
+  border-radius: 10px; padding: 12px; margin-bottom: 8px; }
+input:focus { outline: none; border-color: #22c3e6; }
+input:disabled { color: #a3abc7; }
+button { width: 100%; min-height: 46px; font: inherit; font-weight: 600; color: #f3f5fc; background: #262b44;
+  border: 0; border-radius: 10px; margin-top: 8px; padding: 8px 14px; }
+button.primary { background: linear-gradient(90deg, #6d35d9, #b529cf); }
+button.danger { background: #5a1f2c; color: #ffb4b4; }
+button.small { width: auto; min-height: 40px; margin: 0; font-size: 14px; }
+body.busy button { opacity: .5; pointer-events: none; }
+.card { background: #12162a; border: 1px solid #2e3552; border-radius: 14px; padding: 14px; margin: 0 0 12px; }
+#sync { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 14px; }
+#sync.ok { border-color: #1f7a45; color: #4ade80; }
+#sync.warn { border-color: #b45309; color: #fb923c; }
+ul { list-style: none; padding: 0; margin: 0 0 12px; }
+li p { margin: 4px 0; overflow-wrap: anywhere; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+li .row:last-child { justify-content: flex-end; margin-top: 10px; }
+.state { color: #4ade80; font-size: 14px; white-space: nowrap; }
+li.off { border-color: #5a2a36; }
+li.off .state, li.off strong { color: #f87171; }
+.hint { font-size: 12px; color: #8d96b8; }
+#message { position: sticky; top: env(safe-area-inset-top); z-index: 1; border-radius: 10px;
+  padding: 10px 12px; font-size: 14px; background: #1d2440; }
+#message.error { background: #4a1620; color: #ffc2c2; }
+#message.success { background: #10402a; color: #b8f5cf; }
+summary { cursor: pointer; font-weight: 600; }

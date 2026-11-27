@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="승인관리">
+<meta name="theme-color" content="#0c0f1d">
+<title>승인 관리</title>
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>♫ 승인 관리</h1><button id="refresh" class="small" hidden>새로고침</button></header>
+<p id="message" role="status" hidden></p>
+
+<section id="setup" hidden>
+  <h2>처음 한 번 연결</h2>
+  <label for="token">GitHub 접속 키</label>
+  <input id="token" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_...">
+  <label for="publicRepo">승인 목록 저장소 (공개)</label>
+  <input id="publicRepo" autocapitalize="off" autocorrect="off" spellcheck="false" value="KShinhyeon/Lyric_Gasa_access">
+  <label for="dataRepo">이름 기록 저장소 (비공개)</label>
+  <input id="dataRepo" autocapitalize="off" autocorrect="off" spellcheck="false" value="KShinhyeon/Lyric_Gasa_admin">
+  <button id="connect" class="primary">연결</button>
+  <p class="hint">접속 키에는 위의 두 저장소 권한만 주세요. 릴리즈 저장소(Lyric_Gasa) 권한은 주지 마세요.</p>
+  <p class="hint">접속 키는 이 휴대폰에만 저장되고 GitHub(api.github.com)에만 보냅니다. 홈 화면에 추가한 뒤, 홈 화면 아이콘으로 열어서 입력하세요.</p>
+</section>
+
+<section id="main" hidden>
+  <div id="sync" class="card"><span id="syncText"></span><button id="publish" class="small" hidden>지금 반영</button></div>
+
+  <div class="card">
+    <h2 id="formTitle">새 컴퓨터 승인</h2>
+    <input id="name" placeholder="이름">
+    <input id="memo" placeholder="메모 (예: 대전, 사무실 PC)">
+    <input id="code" placeholder="받은 등록 코드 붙여넣기" autocapitalize="characters" autocorrect="off" spellcheck="false">
+    <button id="save" class="primary">승인하기</button>
+    <button id="cancel" hidden>수정 취소</button>
+  </div>
+
+  <input id="search" type="search" placeholder="이름·메모 검색">
+  <p id="count" class="hint"></p>
+  <ul id="list"></ul>
+
+  <details class="card">
+    <summary>설정</summary>
+    <label for="minimum">필수 버전 (비우면 끔)</label>
+    <input id="minimum" inputmode="decimal" placeholder="예: 1.0.3">
+    <button id="saveMinimum">필수 버전 저장</button>
+    <button id="forget" class="danger">이 휴대폰에서 접속 키 지우기</button>
+  </details>
+</section>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
